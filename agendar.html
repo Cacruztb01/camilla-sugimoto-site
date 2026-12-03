@@ -333,11 +333,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }).catch(() => {});
     }
 
-    // Redireciona para a tela de obrigado com os dados
-    const params = new URLSearchParams({ nome, telefone, cidade });
+    // Abre WhatsApp direto da cidade escolhida (telefone com DDD do Brasil)
+    const telefoneLimpo = telefone.replace(/\D/g, '');
+    const mensagem = encodeURIComponent(`Olá, me chamo ${nome} e gostaria de agendar uma consulta com a Dra. Camila.`);
+
+    let whatsappURL;
+    if (cidade === 'cg') {
+      whatsappURL = `https://wa.me/5567981713333?text=${mensagem}`;
+    } else {
+      whatsappURL = `https://wa.me/5511989348911?text=${mensagem}`;
+    }
+
     setTimeout(() => {
-      window.location.href = 'obrigado.html?' + params.toString();
-    }, 300);
+      window.location.href = whatsappURL;
+    }, 600);
   });
 
   // Limpa erro ao digitar

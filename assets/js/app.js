@@ -193,9 +193,12 @@
     if (agenda.classList.contains('aberta') && !agenda.contains(e.target)) abrirAgenda(false);
   });
 
-  /* ---------- submit do formulário → obrigado.html ---------- */
+  /* ---------- submit do formulário → obrigado.html + webhook Sheets ---------- */
+  // IMPORTANTE: substitua pela URL do seu Web App do Apps Script (termina em /exec)
+  const WEBHOOK_URL = 'https://script.google.com/macros/s/SEU_ID_AQUI/exec';
+
   if (formAgendar) {
-    formAgendar.addEventListener('submit', (e) => {
+    formAgendar.addEventListener('submit', async (e) => {
       e.preventDefault();
       const formData = new FormData(formAgendar);
       const nome = formData.get('nome').trim();
@@ -221,6 +224,14 @@
           currency: 'BRL'
         });
       }
+
+      // Envia para Google Sheets (webhook) — não bloqueia o redirecionamento se falhar
+      const utm = new URLSearchParams(window.location.search).toString();
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, telefone, cidade, utm, pagina: window.location.href })
+      }).catch(() => {}); // silencioso — usuário não fica travado
 
       // Redirecionar para obrigado.html com parâmetros
       const params = new URLSearchParams({ nome, telefone, cidade });

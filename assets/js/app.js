@@ -41,9 +41,11 @@
     avisoT = setTimeout(() => aviso.classList.remove('on'), 2800);
   };
 
-  /* ---------- depois do espelho: vapor nas bordas e informações nos cantos ---------- */
-  new IntersectionObserver(([e]) => root.classList.toggle('passou', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
-    .observe(d.querySelector('.espelho'));
+  const espelho = d.querySelector('.espelho');
+  if (espelho) {
+    new IntersectionObserver(([e]) => root.classList.toggle('passou', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
+      .observe(espelho);
+  }
 
   /* ---------- WhatsApp: só particular, número varia pela cidade ---------- */
   const resolveTelefone = (tipo, cidade) => {

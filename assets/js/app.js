@@ -194,7 +194,7 @@
 
   /* ---------- submit do formulário → obrigado.html + webhook Sheets ---------- */
   // IMPORTANTE: substitua pela URL do seu Web App do Apps Script (termina em /exec)
-  const WEBHOOK_URL = 'https://script.google.com/macros/s/SEU_ID_AQUI/exec';
+  const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMzZYW06QjQh61olnphsNyki3iQ12Oe7SIQb5kGqXIMCQEYwcE6t86jSFOfpeEeuM0/exec';
 
   if (formAgendar) {
     formAgendar.addEventListener('submit', async (e) => {

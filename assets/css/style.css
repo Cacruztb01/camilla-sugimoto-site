@@ -326,9 +326,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   text-align: center;
   line-height: 1.1;
 }
-.nav-mobile a.agendar { color: #fff; background: var(--vinho); border-radius: 6px; font-weight: 700; }
-.nav-mobile a.agendar:hover { background: var(--tinta); color: #fff; }
+.nav-mobile a.agendar { color: #fff !important; background: var(--vinho); border-radius: 6px; font-weight: 700; }
+.nav-mobile a.agendar:hover { background: var(--tinta); color: #fff !important; }
 .nav-mobile a[aria-current="page"] { color: var(--vinho); }
+.nav-mobile a.agendar[aria-current="page"] { color: #fff !important; }
 
 @media (max-width: 860px) {
   .nav-mobile { display: grid; }

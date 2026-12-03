@@ -91,7 +91,7 @@
     const leadCidade = document.getElementById('lead-cidade');
     const btnWhatsApp = document.getElementById('btn-whatsapp');
 
-    const cidadeTexto = cidade === 'sp' ? 'São Paulo (SP) — Torre Paris' : cidade === 'cg' ? 'Campo Grande (MS) — Essen Medicina' : 'Online (todo o Brasil)';
+    const cidadeTexto = cidade === 'sp' ? 'São Paulo (SP): Torre Paris' : 'Campo Grande (MS): Essen Medicina';
     const telefoneWhatsApp = cidade === 'sp' ? WHATSAPP_SP : WHATSAPP.particular;
     const msg = `Olá! Me chamo ${nome}. Gostaria de agendar uma consulta para avaliação com a Dra. Camila Suguimoto em ${cidadeTexto}. Meu WhatsApp: ${telefone}`;
 

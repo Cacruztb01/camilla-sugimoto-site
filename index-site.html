@@ -137,7 +137,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip" href="#frases">Pular para as frases</a>
 
 <header class="bar">
-  <a class="brand" href="#topo" aria-label="Dra. Camila Suguimoto, ginecologia e obstetrícia">
+  <a class="brand" href="index-site.html" aria-label="Dra. Camila Suguimoto, ginecologia e obstetrícia">
     <img class="dark" src="assets/logo/wordmark.png?v=7" alt="" width="700" height="214">
     <img class="light" src="assets/logo/wordmark-light.png?v=7" alt="" width="700" height="214">
   </a>
@@ -148,7 +148,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#cuida">O que ela cuida</a>
       <a href="#onde">Onde atende</a>
     </nav>
-    <button class="agendar-btn" data-agendar aria-controls="agenda" aria-expanded="false">Agendar consulta agora</button>
+    <a href="agendar.html" class="agendar-btn" data-agendar>Agendar consulta agora</a>
   </div>
   <!-- NAV mobile: botoes de atalho para cada sessao -->
   <nav class="nav-mobile" aria-label="Atalhos">
@@ -156,7 +156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#frases">Frases do consultório</a>
     <a href="#cuida">O que ela cuida</a>
     <a href="#onde">Onde atende</a>
-    <a href="whatsapp://send?phone=5567981713333&text=Oi%2C+gostaria+de+agendar+uma+consulta+com+a+Dra.+Camila" class="agendar" target="_blank" rel="noopener">Agendar consulta agora</a>
+    <a href="agendar.html" class="agendar" aria-current="page">Agendar consulta</a>
   </nav>
 </header>
 
@@ -166,36 +166,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="cantos">
   <span>Ginecologista e obstetra · CRM-MS 8217 · RQE 5729</span>
   <span id="cantos-local">Campo Grande, MS · São Paulo, SP</span>
-</div>
-
-<div class="agenda" id="agenda" role="dialog" aria-label="Agendar consulta" aria-hidden="true">
-  <div class="agenda-form" id="agenda-form">
-    <p class="agenda-q">De onde você está?</p>
-    <form id="form-agendar" class="form-agendar">
-      <div class="form-grupo">
-        <label for="agenda-nome">Seu nome</label>
-        <input type="text" id="agenda-nome" name="nome" required autocomplete="name" placeholder="Ex: Maria Silva">
-      </div>
-      <div class="form-grupo">
-        <label for="agenda-telefone">WhatsApp (com DDD)</label>
-        <input type="tel" id="agenda-telefone" name="telefone" required autocomplete="tel" placeholder="Ex: 67 99999-9999" inputmode="tel">
-      </div>
-      <div class="form-grupo">
-        <label for="agenda-cidade">Cidade de atendimento</label>
-        <select id="agenda-cidade" name="cidade" required>
-          <option value="">Selecione...</option>
-          <option value="cg">Campo Grande (MS) — Essen Medicina</option>
-          <option value="sp">São Paulo (SP) — Torre Paris</option>
-        </select>
-      </div>
-      <button type="submit" class="botao form-submit">Continuar no WhatsApp</button>
-      <p class="form-nota">Ao enviar, você será direcionado ao WhatsApp da equipe da Dra. Camila.</p>
-    </form>
-  </div>
-  <div class="agenda-sucesso" id="agenda-sucesso" hidden>
-    <p class="agenda-q">Redirecionando...</p>
-    <p class="agenda-n">Abrindo WhatsApp em instantes.</p>
-  </div>
 </div>
 
 
@@ -209,13 +179,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </figure>
         </div>
         <div class="quem-texto">
-          <h2 id="t-quem">Dra. Camila Suguimoto — ginecologista e obstetra.</h2>
+          <h2 id="t-quem">Dra. Camila Suguimoto: ginecologista e obstetra.</h2>
           <p class="quem-sub">Medicina clara, ética e sem promessas. Cada mulher tem sua fase, seu corpo e seu tempo.</p>
           <p class="enderecos-duas-cidades"><strong>Campo Grande (MS):</strong> Essen Medicina, R. Raul Pires Barbosa, 1338, Chácara Cachoeira · <strong>São Paulo (SP):</strong> Torre Paris, R. Domingos de Morais, 2187, Cj 502, Vila Mariana.</p>
           <p class="quem-foco">Foco em saúde íntima, ginecologia regenerativa, cirurgia íntima e menopausa.</p>
           <blockquote>"Acredito em uma medicina clara, ética e sem promessas."</blockquote>
           <div class="quem-acoes">
-            <button class="botao" data-agendar>Agendar consulta agora</button>
+            <a href="agendar.html" class="botao" data-agendar>Agendar consulta agora</a>
           </div>
           <p class="local">CRM-MS 8217 · RQE 5729</p>
         </div>
@@ -261,7 +231,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>
         <button class="frase" aria-haspopup="dialog">"Escapa xixi quando eu espirro. Não conto pra ninguém."</button>
         <div class="resposta" hidden>
-          <p>Você está longe de ser a única. O escape ao tossir, espirrar ou fazer exercício tem nome — incontinência urinária de esforço — e não precisa ser vivido em segredo.</p>
+          <p>Você está longe de ser a única. O escape ao tossir, espirrar ou fazer exercício tem nome: incontinência urinária de esforço, e não precisa ser vivido em segredo.</p>
           <p>Dependendo do caso, o caminho passa por fortalecimento do assoalho pélvico, tecnologias não invasivas e, às vezes, cirurgia. Primeiro, entender o seu caso.</p>
           <ul class="ajuda"><li>Avaliação ginecológica</li><li>Laser e radiofrequência, quando indicados</li><li>Cirurgia, em casos selecionados</li></ul>
         </div>
@@ -343,7 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="colagem">
       <article class="trat" data-vel="-0.035">
         <button class="trat-btn" aria-haspopup="dialog">
-          <span class="trat-foto"><img src="assets/img/s-regenerativa.webp?v=7" alt="Dra. Camila Suguimoto examinando modelo anatômico do útero — ginecologia regenerativa" width="1200" height="1500" loading="lazy"></span>
+          <span class="trat-foto"><img src="assets/img/s-regenerativa.webp?v=7" alt="Dra. Camila Suguimoto examinando modelo anatômico do útero ginecologia regenerativa" width="1200" height="1500" loading="lazy"></span>
           <span class="trat-nome">Ginecologia regenerativa</span>
           <span class="trat-tag">Laser e radiofrequência, sem cirurgia</span>
         </button>
@@ -367,7 +337,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="trat" data-vel="-0.02">
         <button class="trat-btn" aria-haspopup="dialog">
-          <span class="trat-foto"><img src="assets/img/s-menopausa.webp?v=7" alt="Dra. Camila Suguimoto em atendimento humanizado — menopausa e climatério" width="900" height="1125" loading="lazy"></span>
+          <span class="trat-foto"><img src="assets/img/s-menopausa.webp?v=7" alt="Dra. Camila Suguimoto em atendimento humanizado menopausa e climatério" width="900" height="1125" loading="lazy"></span>
           <span class="trat-nome">Menopausa e 40+</span>
           <span class="trat-tag">Hormônios com critério</span>
         </button>
@@ -391,7 +361,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="trat" data-vel="-0.035">
         <button class="trat-btn" aria-haspopup="dialog">
-          <span class="trat-foto"><img src="assets/img/s-diu.webp?v=7" alt="Dra. Camila Suguimoto estudando modelos contraceptivos — colocação de DIU" width="1100" height="1375" loading="lazy"></span>
+          <span class="trat-foto"><img src="assets/img/s-diu.webp?v=7" alt="Dra. Camila Suguimoto estudando modelos contraceptivos colocação de DIU" width="1100" height="1375" loading="lazy"></span>
           <span class="trat-nome">Contracepção e DIU</span>
           <span class="trat-tag">Planejamento, sem pressa</span>
         </button>
@@ -402,7 +372,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="trat" data-vel="0.04">
         <button class="trat-btn" aria-haspopup="dialog">
-          <span class="trat-foto"><img src="assets/img/s-online.webp?v=7" alt="Dra. Camila Suguimoto atendendo com acolhimento — primeira consulta" width="1200" height="1499" loading="lazy"></span>
+          <span class="trat-foto"><img src="assets/img/s-online.webp?v=7" alt="Dra. Camila Suguimoto atendendo com acolhimento primeira consulta" width="1200" height="1499" loading="lazy"></span>
           <span class="trat-nome">Atendimento inicial</span>
           <span class="trat-tag">Campo Grande e São Paulo</span>
         </button>
@@ -503,7 +473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <ul class="painel-ajuda"></ul>
     <div class="painel-relato"></div>
     <div class="painel-cta">
-      <button class="botao" data-agendar aria-controls="agenda" aria-expanded="false">Conversar com a Dra. Camila</button>
+      <a href="agendar.html" class="botao" data-agendar>Conversar com a Dra. Camila</a>
       <button class="proxima" data-proxima>Próxima frase</button>
     </div>
   </div>
@@ -520,7 +490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="painel-rot">Muitas chegam dizendo</p>
     <div class="trat-pligada"></div>
     <div class="painel-cta">
-      <button class="botao" data-agendar aria-controls="agenda" aria-expanded="false">Agendar uma conversa</button>
+      <a href="agendar.html" class="botao" data-agendar>Agendar uma conversa</a>
       <button class="proxima" data-proximo-trat>Próximo tratamento</button>
     </div>
   </div>
@@ -541,21 +511,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <p class="painel-rot">CRM-MS 8217 · RQE 5729</p>
     <div class="painel-cta">
-      <button class="botao" data-agendar aria-controls="agenda" aria-expanded="false">Agendar uma conversa</button>
+      <a href="agendar.html" class="botao" data-agendar>Agendar uma conversa</a>
     </div>
   </div>
 </div>
 
 <div class="aviso" role="status" aria-live="polite"></div>
 <script src="assets/js/app.js?v=7"></script>
-<script>
-  // WEBHOOK Sheets — cole aqui a URL do seu deployment do Apps Script (termina em /exec)
-  const WEBHOOK_URL = '';
-</script>
-<script>
-  // Inicializa o WEBHOOK_URL — substitua pelo seu deploy do Apps Script (termina em /exec)
-  // Exemplo: const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwXjZ4Yf3jQkLhQxYz5eK8Zs2X1T0eBqX1YfjJ4e7S6H0ABCDEF/exec';
-  // Você pode testar com um console.log e depois colocar a URL real
-</script>
 </body>
 </html>

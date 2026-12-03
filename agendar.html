@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>Agendar consulta · Dra. Camila Suguimoto</title>
+<meta name="description" content="Agende sua consulta com a Dra. Camila Suguimoto, ginecologista e obstetra em Campo Grande (MS) e São Paulo (SP). Preencha seus dados e seja direcionado ao WhatsApp da equipe.">
+<meta name="theme-color" content="#EDE7DF">
+<link rel="icon" type="image/png" href="assets/logo/icone.png?v=7">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
+
+<!-- ===================== RASTREADORES (configurar IDs abaixo) ===================== -->
+<!-- 1) Google Analytics 4 -->
+<!-- Substitua G-XXXXXXXXXX pelo ID da propriedade GA4 da Dra. Camila -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script> -->
+
+<!-- 2) Meta Pixel -->
+<!-- Substitua 123456789012345 pelo ID do Pixel da Meta Ads da Dra. Camila -->
+<!-- <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '123456789012345');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+ src="https://www.facebook.com/tr?id=123456789012345&ev=PageView&noscript=1"
+/></noscript> -->
+
+<!-- 3) Google Tag Manager (opcional, recomendado para gestão de pixels) -->
+<!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script> -->
+<!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="index-site.html" aria-label="Dra. Camila Suguimoto, ginecologia e obstetrícia">
+    <img class="dark" src="assets/logo/wordmark.png?v=7" alt="" width="700" height="214">
+    <img class="light" src="assets/logo/wordmark-light.png?v=7" alt="" width="700" height="214">
+  </a>
+  <div class="bar-dir">
+    <nav class="nav" aria-label="Principal">
+      <a href="index-site.html#sobre">Sobre a Dra. Camila</a>
+      <a href="index-site.html#frases">Frases do consultório</a>
+      <a href="index-site.html#cuida">O que ela cuida</a>
+      <a href="index-site.html#onde">Onde atende</a>
+    </nav>
+  </div>
+  <!-- NAV mobile: botoes de atalho para cada sessao -->
+  <nav class="nav-mobile" aria-label="Atalhos">
+    <a href="index-site.html#sobre">Sobre a Dra. Camila</a>
+    <a href="index-site.html#frases">Frases do consultório</a>
+    <a href="index-site.html#cuida">O que ela cuida</a>
+    <a href="index-site.html#onde">Onde atende</a>
+    <a href="agendar.html" class="agendar" aria-current="page">Agendar consulta</a>
+  </nav>
+</header>
+
+<!-- vapor nas bordas da tela e informações fixas nos cantos -->
+<div class="borda borda-topo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="borda borda-pe" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cantos">
+  <span>Ginecologista e obstetra · CRM-MS 8217 · RQE 5729</span>
+  <span id="cantos-local">Campo Grande, MS · São Paulo, SP</span>
+</div>
+
+<main class="agendar-page">
+  <section class="agendar-hero" aria-labelledby="agendar-titulo">
+    <h1 id="agendar-titulo">Agendar consulta</h1>
+    <p class="agendar-sub">Preencha seus dados. Em segundos você será direcionado ao WhatsApp da equipe da Dra. Camila.</p>
+    <div class="agendar-cidades" role="group" aria-label="Escolha a cidade de atendimento">
+      <label class="cidade-opcao">
+        <input type="radio" name="cidade" value="cg" required>
+        <span class="cidade-card">
+          <strong>Campo Grande (MS)</strong>
+          <span>Essen Medicina</span>
+          <span>R. Raul Pires Barbosa, 1338, Chácara Cachoeira</span>
+        </span>
+      </label>
+      <label class="cidade-opcao">
+        <input type="radio" name="cidade" value="sp">
+        <span class="cidade-card">
+          <strong>São Paulo (SP)</strong>
+          <span>Torre Paris</span>
+          <span>R. Domingos de Morais, 2187, Cj 502, Vila Mariana</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="agendar-form-section" aria-labelledby="form-titulo">
+    <h2 id="form-titulo" class="sr">Formulário de agendamento</h2>
+    <form id="form-agendar" class="form-agendar" novalidate>
+      <div class="form-grupo">
+        <label for="agenda-nome">Seu nome completo</label>
+        <input type="text" id="agenda-nome" name="nome" required autocomplete="name" placeholder="Ex: Maria Silva" inputmode="text">
+      </div>
+
+      <div class="form-grupo">
+        <label for="agenda-telefone">WhatsApp com DDD</label>
+        <input type="tel" id="agenda-telefone" name="telefone" required autocomplete="tel" placeholder="Ex: 67 9 9999-9999" inputmode="numeric" pattern="[0-9\s]*" maxlength="15" aria-describedby="tel-ajuda">
+        <span id="tel-ajuda" class="form-ajuda">Digite apenas números. O formato será aplicado automaticamente.</span>
+      </div>
+
+      <button type="submit" class="botao form-submit" id="btn-enviar">
+        <span class="btn-texto">Continuar no WhatsApp</span>
+        <span class="btn-loading" hidden>Enviando…</span>
+      </button>
+
+      <p class="form-nota">Ao enviar, você será direcionado ao WhatsApp da equipe da Dra. Camila na cidade escolhida.</p>
+    </form>
+  </section>
+
+  <section class="agendar-info" aria-labelledby="info-titulo">
+    <h2 id="info-titulo" class="sr">Informações importantes</h2>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>Como funciona</h3>
+        <p>Você preenche o formulário, escolhe a cidade e a gente abre o WhatsApp da equipe certa. Rápido, sem complicação.</p>
+      </article>
+      <article class="info-card">
+        <h3>Horários de atendimento</h3>
+        <p>Segunda a sexta, das 8h às 18h. A equipe responde no WhatsApp durante o expediente.</p>
+      </article>
+      <article class="info-card">
+        <h3>Primeira consulta</h3>
+        <p>Leve seus exames recentes (se tiver) e a lista de medicamentos que usa. A conversa é tranquila e sem pressa.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Dra. Camila Suguimoto · Ginecologista e obstetra · CRM-MS 8217 · RQE 5729</p>
+  <p class="onde-duas-cidades" style="margin-top:8px;"><strong>Campo Grande (MS):</strong> Essen Medicina, R. Raul Pires Barbosa, 1338 · <strong>São Paulo (SP):</strong> Torre Paris, R. Domingos de Morais, 2187, Cj 502, Vila Mariana.</p>
+  <p class="rodape-contato"><a href="https://www.instagram.com/dracamila.naomy/" target="_blank" rel="noopener">Instagram @dracamila.naomy</a> · <a href="#" class="cidade-btn" data-cidade="cg" data-wa="particular">WhatsApp Campo Grande (67) 98171-3333</a> · <a href="#" class="cidade-btn" data-cidade="sp" data-wa="particular-sp">WhatsApp São Paulo (11) 98934-8911</a></p>
+  <p>Atendimento presencial em Campo Grande (MS) e São Paulo (SP). As informações deste site são educativas e não substituem a consulta médica.</p>
+</footer>
+
+<div class="aviso" role="status" aria-live="polite"></div>
+
+<!-- WEBHOOK Sheets — cole aqui a URL do seu deployment do Apps Script (termina em /exec) -->
+<script>
+  const WEBHOOK_URL = '';
+</script>
+<script src="assets/js/app.js?v=7"></script>
+<script>
+/* ---------- Formulário agendar.html: auto-formato telefone + validação + redirect WhatsApp ---------- */
+(function(){
+  'use strict';
+
+  const form = document.getElementById('form-agendar');
+  const telInput = document.getElementById('agenda-telefone');
+  const btn = document.getElementById('btn-enviar');
+  const btnTexto = btn.querySelector('.btn-texto');
+  const btnLoading = btn.querySelector('.btn-loading');
+  const aviso = document.querySelector('.aviso');
+
+  if (!form || !telInput) return;
+
+  // Auto-formato telefone: 67 9 9999-9999
+  function formatarTelefone(valor) {
+    // Remove tudo que não é dígito
+    const digitos = valor.replace(/\D/g, '');
+    // Limita a 11 dígitos (DDD + 9 + 8 dígitos)
+    const limitado = digitos.slice(0, 11);
+
+    if (limitado.length === 0) return '';
+
+    // Formata: (DD) N NNNN-NNNN
+    // DD
+    if (limitado.length <= 2) {
+      return limitado;
+    }
+    // DD N
+    if (limitado.length <= 3) {
+      return limitado.slice(0, 2) + ' ' + limitado.slice(2);
+    }
+    // DD N NNNN
+    if (limitado.length <= 7) {
+      return limitado.slice(0, 2) + ' ' + limitado.slice(2, 3) + ' ' + limitado.slice(3);
+    }
+    // DD N NNNN-NNNN
+    return limitado.slice(0, 2) + ' ' + limitado.slice(2, 3) + ' ' + limitado.slice(3, 7) + '-' + limitado.slice(7);
+  }
+
+  telInput.addEventListener('input', function(e) {
+    const cursorPos = e.target.selectionStart;
+    const oldValue = e.target.value;
+    const newValue = formatarTelefone(oldValue);
+    e.target.value = newValue;
+
+    // Ajusta cursor para ficar no final do número
+    const diff = newValue.length - oldValue.length;
+    e.target.setSelectionRange(cursorPos + diff, cursorPos + diff);
+  });
+
+  // Impede digitação de letras (só números, espaço, traço)
+  telInput.addEventListener('keydown', function(e) {
+    const teclasPermitidas = ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (teclasPermitidas.includes(e.key)) return;
+    if (e.ctrlKey || e.metaKey) return; // permite Ctrl+A, Ctrl+C, Ctrl+V
+    if (!/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+    }
+  });
+
+  // Impede colar texto não numérico
+  telInput.addEventListener('paste', function(e) {
+    const texto = (e.clipboardData || window.clipboardData).getData('text');
+    const soDigitos = texto.replace(/\D/g, '');
+    if (soDigitos !== texto) {
+      e.preventDefault();
+      const formatado = formatarTelefone(soDigitos);
+      document.execCommand('insertText', false, formatado);
+    }
+  });
+
+  // Validação do formulário
+  function mostrarErro(campo, mensagem) {
+    limparErro(campo);
+    campo.setAttribute('aria-invalid', 'true');
+    const erro = document.createElement('span');
+    erro.className = 'form-erro';
+    erro.textContent = mensagem;
+    campo.parentNode.appendChild(erro);
+    campo.focus();
+  }
+
+  function limparErro(campo) {
+    campo.removeAttribute('aria-invalid');
+    const erroExistente = campo.parentNode.querySelector('.form-erro');
+    if (erroExistente) erroExistente.remove();
+  }
+
+  function validarTelefoneBR(tel) {
+    const digitos = tel.replace(/\D/g, '');
+    // Deve ter 10 ou 11 dígitos (DDD + 8 ou 9 dígitos)
+    if (digitos.length < 10 || digitos.length > 11) return false;
+    // DDD válido (11 a 99)
+    const ddd = parseInt(digitos.slice(0, 2), 10);
+    if (ddd < 11 || ddd > 99) return false;
+    // Celular deve ter 9 dígitos após DDD e começar com 9
+    if (digitos.length === 11 && digitos[2] !== '9') return false;
+    return true;
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Limpa erros anteriores
+    form.querySelectorAll('[aria-invalid]').forEach(limparErro);
+
+    const formData = new FormData(form);
+    const nome = formData.get('nome').trim();
+    const telefone = formData.get('telefone').trim();
+    const cidade = formData.get('cidade');
+
+    let valido = true;
+
+    if (!nome) {
+      mostrarErro(document.getElementById('agenda-nome'), 'Informe seu nome completo');
+      valido = false;
+    }
+
+    if (!telefone) {
+      mostrarErro(telInput, 'Informe seu WhatsApp com DDD');
+      valido = false;
+    } else if (!validarTelefoneBR(telefone)) {
+      mostrarErro(telInput, 'Número inválido. Use formato: DDD 9 9999-9999');
+      valido = false;
+    }
+
+    if (!cidade) {
+      const radios = form.querySelectorAll('input[name="cidade"]');
+      if (radios[0]) radios[0].focus();
+      valido = false;
+    }
+
+    if (!valido) return;
+
+    // Estado de loading
+    btn.disabled = true;
+    btnTexto.hidden = true;
+    btnLoading.hidden = false;
+
+    // Tracking GA4
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'form_submit_agendar', {
+        event_category: 'conversao',
+        event_label: 'agendar_' + cidade,
+        value: 1
+      });
+    }
+    // Tracking Meta Pixel
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'Lead', {
+        content_name: 'Agendamento ' + (cidade === 'cg' ? 'Campo Grande' : 'São Paulo'),
+        content_category: cidade === 'cg' ? 'presencial_ms' : 'presencial_sp',
+        value: 1,
+        currency: 'BRL'
+      });
+    }
+
+    // Envia para Google Sheets (webhook) - não bloqueia
+    const utm = new URLSearchParams(window.location.search).toString();
+    if (WEBHOOK_URL) {
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, telefone, cidade, utm, pagina: window.location.href })
+      }).catch(() => {});
+    }
+
+    // Monta URL do WhatsApp correto por cidade
+    const telefoneLimpo = telefone.replace(/\D/g, '');
+    const mensagem = encodeURIComponent(`Olá, me chamo ${nome} e gostaria de agendar uma consulta com a Dra. Camila.`);
+
+    let whatsappURL;
+    if (cidade === 'cg') {
+      whatsappURL = `https://wa.me/5567981713333?text=${mensagem}`;
+    } else {
+      whatsappURL = `https://wa.me/5511989348911?text=${mensagem}`;
+    }
+
+    // Redireciona
+    setTimeout(() => {
+      window.location.href = whatsappURL;
+    }, 300);
+  });
+
+  // Limpa erro ao digitar
+  form.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', () => limparErro(input));
+    input.addEventListener('change', () => limparErro(input));
+  });
+
+  // Marca cidade selecionada visualmente
+  form.querySelectorAll('input[name="cidade"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      form.querySelectorAll('.cidade-opcao').forEach(label => label.classList.remove('selecionada'));
+      this.closest('.cidade-opcao').classList.add('selecionada');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

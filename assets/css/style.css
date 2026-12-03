@@ -314,22 +314,84 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- NAV mobile: botoes de atalho nas sessoes ---------- */
 .nav-mobile {
   display: none;           /* so aparece no celular */
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
   position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--vapor); border-top: 1px solid var(--linha);
-  z-index: 50; padding: 8px 0;
+  z-index: 50; padding: 6px 4px;
 }
 .nav-mobile a {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  text-decoration: none; color: var(--tinta-2); font-size: .72rem; font-weight: 600; padding: 6px 2px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-decoration: none; color: var(--tinta-2); font-size: .68rem; font-weight: 600; padding: 6px 2px;
+  text-align: center;
+  line-height: 1.1;
 }
-.nav-mobile a.agendar { color: var(--vapor); background: var(--vinho); border-radius: 4px; }
+.nav-mobile a.agendar { color: var(--vapor); background: var(--vinho); border-radius: 6px; font-weight: 700; }
 .nav-mobile a.agendar:hover { background: var(--tinta); }
+.nav-mobile a[aria-current="page"] { color: var(--vinho); }
 
 @media (max-width: 860px) {
   .nav-mobile { display: grid; }
-  .bar { padding-bottom: 90px; } /* espaco pro nav mobile */
+  .bar { padding-bottom: 88px; } /* espaco pro nav mobile */
+}
+
+/* ---------- agendar.html ---------- */
+.agendar-page { padding: 0 var(--lado) clamp(60px, 10vh, 100px); }
+.agendar-hero { text-align: center; padding: clamp(40px, 8vh, 80px) 0 clamp(24px, 5vh, 40px); }
+.agendar-hero h1 { margin: 0 0 .6em; font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.agendar-sub { margin: 0 auto 1.5em; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--tinta-2); max-width: 48ch; line-height: 1.5; }
+
+.agendar-cidades { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 0 auto; }
+.cidade-opcao { position: relative; cursor: pointer; }
+.cidade-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.cidade-card {
+  display: block;
+  border: 2px solid var(--linha);
+  border-radius: 16px;
+  background: var(--vapor);
+  padding: 20px 24px;
+  text-align: left;
+  transition: border-color .2s, box-shadow .2s, transform .1s;
+}
+.cidade-opcao:hover .cidade-card { border-color: var(--vinho); box-shadow: 0 8px 24px rgba(28,25,22,.08); }
+.cidade-opcao:active .cidade-card { transform: scale(.99); }
+.cidade-opcao input:checked + .cidade-card { border-color: var(--vinho); box-shadow: 0 0 0 3px rgba(105,40,40,.15); }
+.cidade-card strong { display: block; font-size: 1.1rem; font-weight: 700; color: var(--tinta); margin-bottom: 4px; }
+.cidade-card span { display: block; font-size: .85rem; color: var(--tinta-2); line-height: 1.4; }
+.cidade-card span:first-of-type { font-weight: 600; color: var(--vinho); margin-bottom: 2px; }
+
+.agendar-form-section { max-width: 420px; margin: 0 auto clamp(40px, 8vh, 60px); }
+.form-grupo { margin-bottom: 20px; }
+.form-grupo label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .95rem; color: var(--tinta); }
+.form-grupo input {
+  width: 100%;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--tinta);
+  transition: border-color .2s, box-shadow .2s;
+  box-sizing: border-box;
+}
+.form-grupo input:focus { outline: none; border-color: var(--vinho); box-shadow: 0 0 0 3px rgba(105,40,40,.15); }
+.form-grupo input[aria-invalid="true"] { border-color: #c0392b; }
+.form-grupo input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(192,57,43,.15); }
+.form-ajuda { display: block; margin-top: 6px; font-size: .8rem; color: var(--tinta-2); }
+.form-erro { display: block; margin-top: 6px; font-size: .8rem; color: #c0392b; font-weight: 500; }
+.form-submit { width: 100%; padding: 16px; font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.form-nota { margin-top: 16px; text-align: center; font-size: .85rem; color: var(--tinta-2); }
+
+.agendar-info { max-width: 720px; margin: 0 auto; padding-top: clamp(30px, 5vh, 50px); border-top: 1px solid var(--linha); }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.info-card { background: var(--vapor); border-radius: 16px; padding: 24px; }
+.info-card h3 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; color: var(--tinta); }
+.info-card p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--tinta-2); }
+
+@media (max-width: 860px) {
+  .info-grid { grid-template-columns: 1fr; gap: 16px; }
+  .agendar-page { padding-bottom: 100px; }
 }
 
 /* ---------- onde ela atende ---------- */

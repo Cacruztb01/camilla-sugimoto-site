@@ -269,13 +269,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- quem escuta ---------- */
 .quem {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: end;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: center;
   padding: clamp(60px, 10vh, 120px) var(--lado) clamp(90px, 14vh, 160px);
 }
-.quem-foto { grid-column: 1 / span 5; margin: 0; }
-.quem-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.quem-foto-wrap { grid-column: 1 / span 5; }
+.quem-foto-wrap .quem-foto { margin: 0; }
+.quem-foto-wrap .quem-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  min-height: 340px;
+}
 .quem-texto { grid-column: 7 / span 6; }
 .quem h2 { margin: 0 0 .6em; font-weight: 600; font-size: clamp(2rem, 3.8vw, 3.6rem); line-height: 1; letter-spacing: -.04em; max-width: 16ch; }
+.quem-sub { margin: 0 0 1.2em; font-size: clamp(1.15rem, .9vw + 1rem, 1.4rem); line-height: 1.35; color: var(--tinta-2); max-width: 40ch; }
+.quem-foco { margin: 0 0 1.4em; font-size: clamp(1.05rem, .5vw + 1rem, 1.2rem); color: var(--tinta-2); font-weight: 500; max-width: 40ch; }
 .quem p { margin: 0 0 1.2em; color: var(--tinta-2); max-width: 40ch; }
 .quem blockquote {
   margin: 1.4em 0 1.8em; padding-left: .9em; border-left: 2px solid var(--vinho);
@@ -288,23 +300,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .local a { color: var(--tinta-2); text-decoration: none; border-bottom: 1px solid var(--linha); }
 .sobre-foto { width: min(200px, 46vw); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; margin: 0 0 28px; }
 
-/* Novo grid para hero (seção sobre no topo) */
-.quem-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
-  align-items: center;
-}
-.quem-foto-wrap { grid-column: 1 / span 5; }
-.quem-foto-wrap .quem-foto { margin: 0; }
-.quem-texto { grid-column: 7 / span 6; }
-.quem-sub { margin: 0 0 1.2em; font-size: clamp(1.15rem, .9vw + 1rem, 1.4rem); line-height: 1.35; color: var(--tinta-2); max-width: 40ch; }
-.quem-foco { margin: 0 0 1.4em; font-size: clamp(1.05rem, .5vw + 1rem, 1.2rem); color: var(--tinta-2); font-weight: 500; max-width: 40ch; }
-
 @media (max-width: 860px) {
-  .quem-grid {
+  .quem {
     grid-template-columns: 1fr;
     row-gap: 36px;
+    text-align: left;
   }
   .quem-foto-wrap, .quem-texto { grid-column: 1; }
   .quem-foto-wrap { max-width: 420px; }

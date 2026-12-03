@@ -333,20 +333,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }).catch(() => {});
     }
 
-    // Monta URL do WhatsApp correto por cidade
-    const telefoneLimpo = telefone.replace(/\D/g, '');
-    const mensagem = encodeURIComponent(`Olá, me chamo ${nome} e gostaria de agendar uma consulta com a Dra. Camila.`);
-
-    let whatsappURL;
-    if (cidade === 'cg') {
-      whatsappURL = `https://wa.me/5567981713333?text=${mensagem}`;
-    } else {
-      whatsappURL = `https://wa.me/5511989348911?text=${mensagem}`;
-    }
-
-    // Redireciona
+    // Redireciona para a tela de obrigado com os dados
+    const params = new URLSearchParams({ nome, telefone, cidade });
     setTimeout(() => {
-      window.location.href = whatsappURL;
+      window.location.href = 'obrigado.html?' + params.toString();
     }, 300);
   });
 

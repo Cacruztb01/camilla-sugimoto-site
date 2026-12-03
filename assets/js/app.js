@@ -378,8 +378,9 @@
   const riscar = () => { risco.classList.remove('off'); void risco.offsetWidth; risco.classList.add('on'); };
   const apagar = () => { if (risco.classList.contains('on')) { risco.classList.remove('on'); risco.classList.add('off'); } };
 
+  if (!d.querySelector('.espelho')) return; // agendar.html, obrigado.html, etc.
+
   const espelhoEl = d.querySelector('.espelho');
-  if (!espelhoEl) return; // agendar.html, obrigado.html, etc. não têm a seção espelho
   const canvas = espelhoEl.querySelector('.vidro');
   const fallback = espelhoEl.querySelector('.frase-fallback');
   const frases = itens.map((li) => li.querySelector('.frase').textContent.trim());

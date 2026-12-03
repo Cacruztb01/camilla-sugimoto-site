@@ -268,11 +268,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .google { display: inline-block; margin-top: 8px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
 
 /* ---------- quem escuta ---------- */
-.quem {
+.quem-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 32px);
   align-items: center;
+}
+.quem {
   padding: clamp(60px, 10vh, 120px) var(--lado) clamp(90px, 14vh, 160px);
 }
 .quem-foto-wrap { grid-column: 1 / span 5; }
@@ -301,10 +303,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sobre-foto { width: min(200px, 46vw); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; margin: 0 0 28px; }
 
 @media (max-width: 860px) {
-  .quem {
+  .quem-grid {
     grid-template-columns: 1fr;
     row-gap: 36px;
-    text-align: left;
   }
   .quem-foto-wrap, .quem-texto { grid-column: 1; }
   .quem-foto-wrap { max-width: 420px; }

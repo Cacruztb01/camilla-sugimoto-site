@@ -288,6 +288,28 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .local a { color: var(--tinta-2); text-decoration: none; border-bottom: 1px solid var(--linha); }
 .sobre-foto { width: min(200px, 46vw); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; margin: 0 0 28px; }
 
+/* Novo grid para hero (seção sobre no topo) */
+.quem-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+}
+.quem-foto-wrap { grid-column: 1 / span 5; }
+.quem-foto-wrap .quem-foto { margin: 0; }
+.quem-texto { grid-column: 7 / span 6; }
+.quem-sub { margin: 0 0 1.2em; font-size: clamp(1.15rem, .9vw + 1rem, 1.4rem); line-height: 1.35; color: var(--tinta-2); max-width: 40ch; }
+.quem-foco { margin: 0 0 1.4em; font-size: clamp(1.05rem, .5vw + 1rem, 1.2rem); color: var(--tinta-2); font-weight: 500; max-width: 40ch; }
+
+@media (max-width: 860px) {
+  .quem-grid {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+  .quem-foto-wrap, .quem-texto { grid-column: 1; }
+  .quem-foto-wrap { max-width: 420px; }
+}
+
 /* ---------- onde ela atende ---------- */
 .onde {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: center;

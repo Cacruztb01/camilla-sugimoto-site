@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>Obrigado · Dra. Camila Suguimoto</title>
+<meta name="description" content="Obrigado por entrar em contato com a Dra. Camila Suguimoto. A equipe vai responder em breve pelo WhatsApp.">
+<link rel="icon" type="image/png" href="assets/logo/icone.png?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+<style>
+  .obrigado { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F2EDE6; padding: env(safe-area-inset-bottom) 16px 16px 16px; text-align: center; }
+  .obrigado h1 { font-family: 'Familjen Grotesk', Helvetica, Arial, sans-serif; font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 600; letter-spacing: -0.02em; color: #1C1916; margin: 0 0 10px; }
+  .obrigado p { color: #4A443C; font-size: 1rem; margin: 0 0 30px; max-width: 320px; }
+  .obrigado .enderecos-obrigado { margin: 18px 0; font-size: .9rem; line-height: 1.5; color: #4A443C; background: #FFF; padding: 14px; border-radius: 10px; border: 1px solid #D5CBBF; }
+  .obrigado .botao { display: inline-flex; align-items: center; justify-content: center; gap: .6em; background: #4E251E; color: #F6F2EC; padding: 1em 2em; border-radius: 4px; font-weight: 600; font-size: 1.05rem; text-decoration: none; margin-top: 10px; }
+  .obrigado .botao:hover { background: #1C1916; }
+  .obrigado .botao-whatsapp { background: #25D366; }
+  .obrigado .botao-whatsapp:hover { background: #1DA851; }
+  .obrigado .destaque { font-weight: 700; color: #4E251E; }
+  .obrigado .detalhes { margin: 20px 0; padding: 16px; background: #FFF; border-radius: 10px; border: 1px solid #D5CBBF; max-width: 320px; text-align: left; }
+  .obrigado .detalhes p { margin: 8px 0; font-size: .95rem; }
+  .obrigado .detalhes strong { color: var(--tinta); }
+</style>
+</head>
+<body>
+
+<!-- ===================== RASTREADORES (lead quente na página de confirmação) ===================== -->
+<!-- Google Analytics 4 -->
+<!-- Substitua G-XXXXXXXXXX pelo ID da propriedade GA4 da Dra. Camila -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script> -->
+
+<!-- Meta Pixel -->
+<!-- Substitua 123456789012345 pelo ID do Pixel da Meta Ads da Dra. Camila -->
+<!-- <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '123456789012345');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+ src="https://www.facebook.com/tr?id=123456789012345&ev=Lead&noscript=1" /></noscript> -->
+
+<div class="obrigado">
+  <h1>Obrigado! ✓</h1>
+  <p id="msg-personalizada">Sua mensagem chegou com sucesso. A equipe da <span class="destaque">Dra. Camila Suguimoto</span> vai entrar em contato pelo WhatsApp em instantes.</p>
+
+  <div class="detalhes" id="detalhes-lead" hidden>
+    <p><strong>Nome:</strong> <span id="lead-nome"></span></p>
+    <p><strong>WhatsApp:</strong> <span id="lead-tel"></span></p>
+    <p><strong>Cidade:</strong> <span id="lead-cidade"></span></p>
+  </div>
+
+  <p class="enderecos-obrigado"><strong>Presencial:</strong> Campo Grande (MS) · Essen Medicina, R. Raul Pires Barbosa, 1338 · São Paulo (SP) · Torre Paris, R. Domingos de Morais, 2187, Cj 502, Vila Mariana.</p>
+
+  <a class="botao botao-whatsapp" id="btn-whatsapp" href="#" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+  <a class="botao" href="index.html" style="margin-top: 12px; background: transparent; border: 2px solid var(--vinho); color: var(--vinho);">Voltar à escolha de cidade</a>
+</div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const nome = params.get('nome');
+  const telefone = params.get('telefone');
+  const cidade = params.get('cidade');
+
+  const WHATSAPP = { particular: '5567981713333' };
+  const WHATSAPP_SP = '5511989348911';
+
+  if (nome) {
+    const msgPersonalizada = document.getElementById('msg-personalizada');
+    const detalhes = document.getElementById('detalhes-lead');
+    const leadNome = document.getElementById('lead-nome');
+    const leadTel = document.getElementById('lead-tel');
+    const leadCidade = document.getElementById('lead-cidade');
+    const btnWhatsApp = document.getElementById('btn-whatsapp');
+
+    const cidadeTexto = cidade === 'sp' ? 'São Paulo (SP) — Torre Paris' : cidade === 'cg' ? 'Campo Grande (MS) — Essen Medicina' : 'Online (todo o Brasil)';
+    const telefoneWhatsApp = cidade === 'sp' ? WHATSAPP_SP : WHATSAPP.particular;
+    const msg = `Olá! Me chamo ${nome}. Gostaria de agendar uma consulta para avaliação com a Dra. Camila Suguimoto em ${cidadeTexto}. Meu WhatsApp: ${telefone}`;
+
+    msgPersonalizada.textContent = `Olá, ${nome}! Recebemos sua solicitação de agendamento.`;
+    leadNome.textContent = nome;
+    leadTel.textContent = telefone;
+    leadCidade.textContent = cidadeTexto;
+    detalhes.hidden = false;
+    btnWhatsApp.href = `https://wa.me/${telefoneWhatsApp}?text=${encodeURIComponent(msg)}`;
+
+    // Tracking GA4
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'lead_confirmado', {
+        event_category: 'conversao',
+        event_label: 'lead_' + (cidade || 'desconhecido'),
+        value: 1
+      });
+    }
+    // Tracking Meta Pixel
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'Lead', {
+        content_name: 'Lead Confirmado ' + (cidade || ''),
+        content_category: cidade || '',
+        value: 1,
+        currency: 'BRL'
+      });
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

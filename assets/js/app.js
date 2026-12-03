@@ -42,13 +42,10 @@
   };
 
   const espelhoEl = d.querySelector('.espelho');
-  if (espelhoEl) {
-    new IntersectionObserver(([e]) => root.classList.toggle('passou', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
-      .observe(espelhoEl);
-  }
-
-  /* ---------- WhatsApp: só particular, número varia pela cidade ---------- */
-  const resolveTelefone = (tipo, cidade) => {
+  if (!espelhoEl) return; // agendar.html, obrigado.html, etc.
+  const canvas = espelhoEl.querySelector('.vidro');
+  const fallback = espelhoEl.querySelector('.frase-fallback');
+  const frases = itens.map((li) => li.querySelector('.frase').textContent.trim());
     if (tipo === 'particular-sp' || (tipo === 'particular' && cidade === 'sp')) return WHATSAPP_SP;
     if (tipo === 'particular' && cidade === 'cg') return WHATSAPP.particular;
     return null;

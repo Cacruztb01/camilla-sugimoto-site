@@ -311,6 +311,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .quem-foto-wrap { max-width: 420px; }
 }
 
+/* ---------- NAV mobile: botoes de atalho nas sessoes ---------- */
+.nav-mobile {
+  display: none;           /* so aparece no celular */
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--vapor); border-top: 1px solid var(--linha);
+  z-index: 50; padding: 8px 0;
+}
+.nav-mobile a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-decoration: none; color: var(--tinta-2); font-size: .72rem; font-weight: 600; padding: 6px 2px;
+}
+.nav-mobile a.agendar { color: var(--vapor); background: var(--vinho); border-radius: 4px; }
+.nav-mobile a.agendar:hover { background: var(--tinta); }
+
+@media (max-width: 860px) {
+  .nav-mobile { display: grid; }
+  .bar { padding-bottom: 90px; } /* espaco pro nav mobile */
+}
+
 /* ---------- onde ela atende ---------- */
 .onde {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: center;

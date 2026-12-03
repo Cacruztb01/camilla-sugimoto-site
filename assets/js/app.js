@@ -41,10 +41,10 @@
     avisoT = setTimeout(() => aviso.classList.remove('on'), 2800);
   };
 
-  const espelho = d.querySelector('.espelho');
-  if (espelho) {
+  const espelhoEl = d.querySelector('.espelho');
+  if (espelhoEl) {
     new IntersectionObserver(([e]) => root.classList.toggle('passou', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
-      .observe(espelho);
+      .observe(espelhoEl);
   }
 
   /* ---------- WhatsApp: só particular, número varia pela cidade ---------- */
@@ -378,9 +378,10 @@
   const riscar = () => { risco.classList.remove('off'); void risco.offsetWidth; risco.classList.add('on'); };
   const apagar = () => { if (risco.classList.contains('on')) { risco.classList.remove('on'); risco.classList.add('off'); } };
 
-  const espelho = d.querySelector('.espelho');
-  const canvas = espelho.querySelector('.vidro');
-  const fallback = espelho.querySelector('.frase-fallback');
+  const espelhoEl = d.querySelector('.espelho');
+  if (!espelhoEl) return; // agendar.html, obrigado.html, etc. não têm a seção espelho
+  const canvas = espelhoEl.querySelector('.vidro');
+  const fallback = espelhoEl.querySelector('.frase-fallback');
   const frases = itens.map((li) => li.querySelector('.frase').textContent.trim());
 
   if (reduce || !canvas.getContext) {

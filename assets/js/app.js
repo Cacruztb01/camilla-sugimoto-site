@@ -49,7 +49,6 @@
   const resolveTelefone = (tipo, cidade) => {
     if (tipo === 'particular-sp' || (tipo === 'particular' && cidade === 'sp')) return WHATSAPP_SP;
     if (tipo === 'particular' && cidade === 'cg') return WHATSAPP.particular;
-    if (tipo === 'online') return WHATSAPP.particular; // online usa CG
     return null;
   };
 
@@ -157,7 +156,7 @@
   const formAgendar = d.getElementById('form-agendar');
   const agendaCidade = d.getElementById('agenda-cidade');
 
-  // Pré-selecionar cidade vinda da URL (?cidade=sp|cg|online)
+  // Pré-selecionar cidade vinda da URL (?cidade=sp|cg)
   const cidadeUrl = urlParams.get('cidade');
   if (cidadeUrl && agendaCidade) {
     agendaCidade.value = cidadeUrl;

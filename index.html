@@ -78,7 +78,7 @@
     </a>
   </div>
 
-  <p class="disclaimer">Não mora nessas cidades? A consulta atende todo o Brasil.</p>
+  <p class="disclaimer">Atendimento presencial em Campo Grande (MS) e São Paulo (SP).</p>
 </div>
 
 <script>
@@ -117,7 +117,7 @@
   document.addEventListener('click', function(e){
     const wa = e.target.closest('[data-wa]');
     if (!wa) return;
-    const tipo = wa.getAttribute('data-wa'); // particular | convenio | online
+    const tipo = wa.getAttribute('data-wa'); // particular | convenio
 
     if (typeof gtag !== 'undefined') {
       gtag('event', 'click_whatsapp', {

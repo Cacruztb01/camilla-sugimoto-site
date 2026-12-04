@@ -41,11 +41,8 @@
     avisoT = setTimeout(() => aviso.classList.remove('on'), 2800);
   };
 
-  const espelhoEl = d.querySelector('.espelho');
-  if (!espelhoEl) return; // agendar.html, obrigado.html, etc.
-  const canvas = espelhoEl.querySelector('.vidro');
-  const fallback = espelhoEl.querySelector('.frase-fallback');
-  const frases = itens.map((li) => li.querySelector('.frase').textContent.trim());
+  /* ---------- WhatsApp: só particular, número varia pela cidade ---------- */
+  const resolveTelefone = (tipo, cidade) => {
     if (tipo === 'particular-sp' || (tipo === 'particular' && cidade === 'sp')) return WHATSAPP_SP;
     if (tipo === 'particular' && cidade === 'cg') return WHATSAPP.particular;
     return null;
@@ -79,13 +76,11 @@
       cidadeAtual = cidade;
       const isSP = cidade === 'sp';
 
-      // Toggle UI
       if (ondeCG) ondeCG.style.display = isSP ? 'none' : 'block';
       if (ondeSP) ondeSP.style.display = isSP ? 'block' : 'none';
       if (mapaCG) mapaCG.style.display = isSP ? 'none' : 'block';
       if (mapaSP) mapaSP.style.display = isSP ? 'block' : 'none';
 
-      // Toggle botões
       if (btnCG && btnSP) {
         if (isSP) {
           btnCG.style.background = 'transparent';
@@ -104,7 +99,6 @@
         }
       }
 
-      // Atualiza cantos e rótulo do mapa
       if (cantosLocal) {
         cantosLocal.textContent = isSP
           ? 'São Paulo, SP · Torre Paris · CRM-MS 8217 · RQE 5729'
@@ -116,12 +110,10 @@
           : '<span class="pino" aria-hidden="true"></span><span><span data-onde="lugar">Essen Medicina</span> · Campo Grande, MS</span>';
       }
 
-      // Carregar mapa se necessário
       if (isSP) carregarMapa(mapaSP, 'Torre Paris', 'R. Domingos de Morais, 2187, Cj 502, Vila Mariana, São Paulo - SP, 04035-000');
       else carregarMapa(mapaCG, 'Essen Medicina', 'R. Raul Pires Barbosa, 1338, Chácara Cachoeira, Campo Grande - MS, 79040-382');
     };
 
-    // Event listeners nos botões de toggle
     if (btnCG) btnCG.addEventListener('click', () => alternarCidade('cg'));
     if (btnSP) btnSP.addEventListener('click', () => alternarCidade('sp'));
 
@@ -136,10 +128,8 @@
       quadro.appendChild(f);
     };
 
-    // Carregar mapa inicial (CG)
     carregarMapa(mapaCG, 'Essen Medicina', 'R. Raul Pires Barbosa, 1338, Chácara Cachoeira, Campo Grande - MS, 79040-382');
 
-    // Lazy-load do mapa SP quando chegar perto
     new IntersectionObserver(([e], o) => {
       if (e.isIntersecting) {
         carregarMapa(mapaSP, 'Torre Paris', 'R. Domingos de Morais, 2187, Cj 502, Vila Mariana, São Paulo - SP, 04035-000');
@@ -155,7 +145,6 @@
   const formAgendar = d.getElementById('form-agendar');
   const agendaCidade = d.getElementById('agenda-cidade');
 
-  // Pré-selecionar cidade vinda da URL (?cidade=sp|cg)
   const cidadeUrl = urlParams.get('cidade');
   if (cidadeUrl && agendaCidade) {
     agendaCidade.value = cidadeUrl;
@@ -166,15 +155,11 @@
     agenda.setAttribute('aria-hidden', String(!on));
     d.querySelectorAll('[data-agendar]').forEach((b) => b.setAttribute('aria-expanded', String(on)));
     if (on) {
-      // Reset form state
       if (agendaForm && agendaSucesso) {
         agendaForm.hidden = false;
         agendaSucesso.hidden = true;
         if (formAgendar) formAgendar.reset();
-        // Re-aplicar cidade da URL se existir
-        if (cidadeUrl && agendaCidade) {
-          agendaCidade.value = cidadeUrl;
-        }
+        if (cidadeUrl && agendaCidade) agendaCidade.value = cidadeUrl;
       }
       setTimeout(() => {
         const firstInput = agenda.querySelector('input, select');
@@ -192,7 +177,6 @@
   });
 
   /* ---------- submit do formulário → obrigado.html + webhook Sheets ---------- */
-  // IMPORTANTE: substitua pela URL do seu Web App do Apps Script (termina em /exec)
   const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMzZYW06QjQh61olnphsNyki3iQ12Oe7SIQb5kGqXIMCQEYwcE6t86jSFOfpeEeuM0/exec';
 
   if (formAgendar) {
@@ -205,7 +189,6 @@
 
       if (!nome || !telefone || !cidade) return;
 
-      // Tracking GA4
       if (typeof gtag !== 'undefined') {
         gtag('event', 'form_submit_agendar', {
           event_category: 'conversao',
@@ -213,7 +196,6 @@
           value: 1
         });
       }
-      // Tracking Meta Pixel
       if (typeof fbq !== 'undefined') {
         fbq('track', 'Lead', {
           content_name: 'Agendamento ' + cidade,
@@ -223,15 +205,13 @@
         });
       }
 
-      // Envia para Google Sheets (webhook) — não bloqueia o redirecionamento se falhar
       const utm = new URLSearchParams(window.location.search).toString();
       fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, telefone, cidade, utm, pagina: window.location.href })
-      }).catch(() => {}); // silencioso — usuário não fica travado
+      }).catch(() => {});
 
-      // Redirecionar para obrigado.html com parâmetros
       const params = new URLSearchParams({ nome, telefone, cidade });
       window.location.href = `obrigado.html?${params.toString()}`;
     });
@@ -240,101 +220,104 @@
   /* ---------- respostas das frases (painel de vidro) ---------- */
   const itens = [...d.querySelectorAll('.lista > li')];
   const painel = d.getElementById('painel');
-  const pFrase = painel.querySelector('.painel-frase');
-  const pResp = painel.querySelector('.painel-resp');
-  const pAjuda = painel.querySelector('.painel-ajuda');
-  const pRelato = painel.querySelector('.painel-relato');
-  let atual = -1;
-  let voltarFoco = null;
-  const preencher = (i) => {
-    const li = itens[i];
-    const r = li.querySelector('.resposta');
-    pFrase.textContent = li.querySelector('.frase').textContent;
-    pResp.replaceChildren(...[...r.querySelectorAll(':scope > p')].map((p) => p.cloneNode(true)));
-    pAjuda.innerHTML = r.querySelector('.ajuda').innerHTML;
-    const relato = r.querySelector('.relato');
-    pRelato.replaceChildren();
-    if (relato) {
-      const rot = d.createElement('p');
-      rot.className = 'painel-rot';
-      rot.textContent = 'Uma paciente escreveu depois';
-      pRelato.append(rot, relato.cloneNode(true));
-    }
-    pRelato.hidden = !relato;
-    atual = i;
-  };
-  const abrirCamada = (el) => {
-    voltarFoco = d.activeElement;
-    el.scrollTop = 0;
-    el.classList.add('aberto');
-    el.setAttribute('aria-hidden', 'false');
-    root.classList.add('trava');
-    setTimeout(() => el.querySelector('[data-fechar]').focus({ preventScroll: true }), 60);
-  };
-  const fecharCamada = (el) => {
-    el.classList.remove('aberto');
-    el.setAttribute('aria-hidden', 'true');
-    root.classList.remove('trava');
-    abrirAgenda(false);
-    if (voltarFoco) voltarFoco.focus({ preventScroll: true });
-  };
-  const abrirPainel = (i) => { preencher(i); abrirCamada(painel); };
-  d.querySelectorAll('.painel').forEach((el) => {
-    el.querySelector('[data-fechar]').addEventListener('click', () => fecharCamada(el));
-    el.addEventListener('click', (e) => { if (e.target === el) fecharCamada(el); });
-  });
-  d.querySelectorAll('[data-abrir]').forEach((b) => b.addEventListener('click', () => abrirCamada(d.getElementById(b.dataset.abrir))));
-  itens.forEach((li, i) => li.querySelector('.frase').addEventListener('click', () => abrirPainel(i)));
-  painel.querySelector('[data-proxima]').addEventListener('click', () => {
-    painel.classList.add('trocando');
-    setTimeout(() => {
-      preencher((atual + 1) % itens.length);
-      painel.scrollTop = 0;
-      painel.classList.remove('trocando');
-    }, 300);
-  });
-  d.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (agenda.classList.contains('aberta')) { abrirAgenda(false); return; }
-    const aberta = d.querySelector('.painel.aberto');
-    if (aberta) fecharCamada(aberta);
-  });
+  if (painel && itens.length) {
+    const pFrase = painel.querySelector('.painel-frase');
+    const pResp = painel.querySelector('.painel-resp');
+    const pAjuda = painel.querySelector('.painel-ajuda');
+    const pRelato = painel.querySelector('.painel-relato');
+    let atual = -1;
+    let voltarFoco = null;
+    const preencher = (i) => {
+      const li = itens[i];
+      const r = li.querySelector('.resposta');
+      pFrase.textContent = li.querySelector('.frase').textContent;
+      pResp.replaceChildren(...[...r.querySelectorAll(':scope > p')].map((p) => p.cloneNode(true)));
+      pAjuda.innerHTML = r.querySelector('.ajuda').innerHTML;
+      const relato = r.querySelector('.relato');
+      pRelato.replaceChildren();
+      if (relato) {
+        const rot = d.createElement('p');
+        rot.className = 'painel-rot';
+        rot.textContent = 'Uma paciente escreveu depois';
+        pRelato.append(rot, relato.cloneNode(true));
+      }
+      pRelato.hidden = !relato;
+      atual = i;
+    };
+    const abrirCamada = (el) => {
+      voltarFoco = d.activeElement;
+      el.scrollTop = 0;
+      el.classList.add('aberto');
+      el.setAttribute('aria-hidden', 'false');
+      root.classList.add('trava');
+      setTimeout(() => el.querySelector('[data-fechar]').focus({ preventScroll: true }), 60);
+    };
+    const fecharCamada = (el) => {
+      el.classList.remove('aberto');
+      el.setAttribute('aria-hidden', 'true');
+      root.classList.remove('trava');
+      abrirAgenda(false);
+      if (voltarFoco) voltarFoco.focus({ preventScroll: true });
+    };
+    const abrirPainel = (i) => { preencher(i); abrirCamada(painel); };
+    d.querySelectorAll('.painel').forEach((el) => {
+      el.querySelector('[data-fechar]').addEventListener('click', () => fecharCamada(el));
+      el.addEventListener('click', (e) => { if (e.target === el) fecharCamada(el); });
+    });
+    d.querySelectorAll('[data-abrir]').forEach((b) => b.addEventListener('click', () => abrirCamada(d.getElementById(b.dataset.abrir))));
+    itens.forEach((li, i) => li.querySelector('.frase').addEventListener('click', () => abrirPainel(i)));
+    painel.querySelector('[data-proxima]').addEventListener('click', () => {
+      painel.classList.add('trocando');
+      setTimeout(() => {
+        preencher((atual + 1) % itens.length);
+        painel.scrollTop = 0;
+        painel.classList.remove('trocando');
+      }, 300);
+    });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (agenda.classList.contains('aberta')) { abrirAgenda(false); return; }
+      const aberta = d.querySelector('.painel.aberto');
+      if (aberta) fecharCamada(aberta);
+    });
+  }
 
   /* ---------- tratamentos: colagem ---------- */
   const trats = [...d.querySelectorAll('.trat')];
   const tratPainel = d.getElementById('tratamento');
-  let tratAtual = 0;
-  const abrirFrase = (trecho, deCamada) => {
-    const k = itens.findIndex((li) => li.querySelector('.frase').textContent.includes(trecho));
-    if (k < 0) return;
-    if (deCamada) { fecharCamada(deCamada); setTimeout(() => abrirPainel(k), 260); } else abrirPainel(k);
-  };
-  const preencherTrat = (i) => {
-    const t = trats[i];
-    const info = t.querySelector('.trat-info');
-    const img = t.querySelector('img');
-    const pf = tratPainel.querySelector('.trat-pfoto');
-    pf.src = img.getAttribute('src');
-    pf.alt = img.alt;
-    tratPainel.querySelector('.trat-ptag').textContent = t.querySelector('.trat-tag').textContent;
-    tratPainel.querySelector('#trat-t').textContent = t.querySelector('.trat-nome').textContent;
-    tratPainel.querySelector('.trat-ptexto').replaceChildren(...[...info.querySelectorAll(':scope > p')].map((n) => n.cloneNode(true)));
-    const lig = info.querySelector('.ligada').cloneNode(true);
-    lig.addEventListener('click', () => abrirFrase(lig.dataset.frase, tratPainel));
-    tratPainel.querySelector('.trat-pligada').replaceChildren(lig);
-    tratAtual = i;
-  };
-  trats.forEach((t, i) => t.querySelector('.trat-btn').addEventListener('click', () => { preencherTrat(i); abrirCamada(tratPainel); }));
-  tratPainel.querySelector('[data-proximo-trat]').addEventListener('click', () => {
-    tratPainel.classList.add('trocando');
-    setTimeout(() => {
-      preencherTrat((tratAtual + 1) % trats.length);
-      tratPainel.scrollTop = 0;
-      tratPainel.classList.remove('trocando');
-    }, 300);
-  });
+  if (tratPainel && trats.length) {
+    let tratAtual = 0;
+    const abrirFrase = (trecho, deCamada) => {
+      const k = itens.findIndex((li) => li.querySelector('.frase').textContent.includes(trecho));
+      if (k < 0) return;
+      if (deCamada) { fecharCamada(deCamada); setTimeout(() => abrirPainel(k), 260); } else abrirPainel(k);
+    };
+    const preencherTrat = (i) => {
+      const t = trats[i];
+      const info = t.querySelector('.trat-info');
+      const img = t.querySelector('img');
+      const pf = tratPainel.querySelector('.trat-pfoto');
+      pf.src = img.getAttribute('src');
+      pf.alt = img.alt;
+      tratPainel.querySelector('.trat-ptag').textContent = t.querySelector('.trat-tag').textContent;
+      tratPainel.querySelector('#trat-t').textContent = t.querySelector('.trat-nome').textContent;
+      tratPainel.querySelector('.trat-ptexto').replaceChildren(...[...info.querySelectorAll(':scope > p')].map((n) => n.cloneNode(true)));
+      const lig = info.querySelector('.ligada').cloneNode(true);
+      lig.addEventListener('click', () => abrirFrase(lig.dataset.frase, tratPainel));
+      tratPainel.querySelector('.trat-pligada').replaceChildren(lig);
+      tratAtual = i;
+    };
+    trats.forEach((t, i) => t.querySelector('.trat-btn').addEventListener('click', () => { preencherTrat(i); abrirCamada(tratPainel); }));
+    tratPainel.querySelector('[data-proximo-trat]').addEventListener('click', () => {
+      tratPainel.classList.add('trocando');
+      setTimeout(() => {
+        preencherTrat((tratAtual + 1) % trats.length);
+        tratPainel.scrollTop = 0;
+        tratPainel.classList.remove('trocando');
+      }, 300);
+    });
+  }
 
-  /* o vapor sai de cada foto quando ela chega na tela */
   if (reduce) {
     trats.forEach((t) => t.classList.add('limpa'));
   } else {
@@ -372,15 +355,15 @@
      A névoa — interação de passar o dedo/ mouse para limpar a frase
      ====================================================================== */
   const risco = d.querySelector('.risco');
-  const riscar = () => { risco.classList.remove('off'); void risco.offsetWidth; risco.classList.add('on'); };
-  const apagar = () => { if (risco.classList.contains('on')) { risco.classList.remove('on'); risco.classList.add('off'); } };
-
-  if (!d.querySelector('.espelho')) return; // agendar.html, obrigado.html, etc.
-
   const espelhoEl = d.querySelector('.espelho');
+  if (!espelhoEl) return; // agendar.html, obrigado.html, etc. não têm .espelho
+
   const canvas = espelhoEl.querySelector('.vidro');
   const fallback = espelhoEl.querySelector('.frase-fallback');
   const frases = itens.map((li) => li.querySelector('.frase').textContent.trim());
+
+  const riscar = () => { risco.classList.remove('off'); void risco.offsetWidth; risco.classList.add('on'); };
+  const apagar = () => { if (risco.classList.contains('on')) { risco.classList.remove('on'); risco.classList.add('off'); } };
 
   if (reduce || !canvas.getContext) {
     root.classList.add('sem-vidro');
@@ -579,7 +562,6 @@
 
   window.__nevoa = () => ({ x: bloco.x, y: bloco.y, w: bloco.w, h: bloco.h, fs: bloco.fs, W, H });
 
-  /* ---------- tempo: embaça, limpa, segura, embaça de novo, troca ---------- */
   let fase = 'embacado', tFase = 0, tAnt = 0, caminho = [], passo = 0;
   let ultimoUsuario = -1e9, rodando = false, visivel = true;
   const T = { embacado: 900, limpando: 1700, segurando: 3800, voltando: 1600 };
@@ -633,8 +615,8 @@
   canvas.addEventListener('pointerdown', tocar);
   canvas.addEventListener('pointerleave', () => { ultimo = null; });
 
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) ligar(); }, { threshold: 0.05 }).observe(espelho);
-  d.addEventListener('visibilitychange', ligar);
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) ligar(); }, { threshold: 0.05 }).observe(espelhoEl);
+  d.addEventEventListener('visibilitychange', ligar);
   let resizeT;
   addEventListener('resize', () => {
     clearTimeout(resizeT);

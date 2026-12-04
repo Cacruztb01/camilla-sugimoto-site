@@ -144,37 +144,38 @@
   const agendaSucesso = d.getElementById('agenda-sucesso');
   const formAgendar = d.getElementById('form-agendar');
   const agendaCidade = d.getElementById('agenda-cidade');
+  if (agenda) {
+    const cidadeUrl = urlParams.get('cidade');
+    if (cidadeUrl && agendaCidade) {
+      agendaCidade.value = cidadeUrl;
+    }
 
-  const cidadeUrl = urlParams.get('cidade');
-  if (cidadeUrl && agendaCidade) {
-    agendaCidade.value = cidadeUrl;
-  }
-
-  const abrirAgenda = (on) => {
-    agenda.classList.toggle('aberta', on);
-    agenda.setAttribute('aria-hidden', String(!on));
-    d.querySelectorAll('[data-agendar]').forEach((b) => b.setAttribute('aria-expanded', String(on)));
-    if (on) {
-      if (agendaForm && agendaSucesso) {
-        agendaForm.hidden = false;
-        agendaSucesso.hidden = true;
-        if (formAgendar) formAgendar.reset();
-        if (cidadeUrl && agendaCidade) agendaCidade.value = cidadeUrl;
+    const abrirAgenda = (on) => {
+      agenda.classList.toggle('aberta', on);
+      agenda.setAttribute('aria-hidden', String(!on));
+      d.querySelectorAll('[data-agendar]').forEach((b) => b.setAttribute('aria-expanded', String(on)));
+      if (on) {
+        if (agendaForm && agendaSucesso) {
+          agendaForm.hidden = false;
+          agendaSucesso.hidden = true;
+          if (formAgendar) formAgendar.reset();
+          if (cidadeUrl && agendaCidade) agendaCidade.value = cidadeUrl;
+        }
+        setTimeout(() => {
+          const firstInput = agenda.querySelector('input, select');
+          if (firstInput) firstInput.focus({ preventScroll: true });
+        }, 60);
       }
-      setTimeout(() => {
-        const firstInput = agenda.querySelector('input, select');
-        if (firstInput) firstInput.focus({ preventScroll: true });
-      }, 60);
-    }
-  };
-  d.addEventListener('click', (e) => {
-    if (e.target.closest('[data-agendar]')) {
-      e.stopPropagation();
-      abrirAgenda(!agenda.classList.contains('aberta'));
-      return;
-    }
-    if (agenda.classList.contains('aberta') && !agenda.contains(e.target)) abrirAgenda(false);
-  });
+    };
+    d.addEventListener('click', (e) => {
+      if (e.target.closest('[data-agendar]')) {
+        e.stopPropagation();
+        abrirAgenda(!agenda.classList.contains('aberta'));
+        return;
+      }
+      if (agenda.classList.contains('aberta') && !agenda.contains(e.target)) abrirAgenda(false);
+    });
+  }
 
   /* ---------- submit do formulário → obrigado.html + webhook Sheets ---------- */
   const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMzZYW06QjQh61olnphsNyki3iQ12Oe7SIQb5kGqXIMCQEYwcE6t86jSFOfpeEeuM0/exec';
@@ -334,22 +335,24 @@
 
   /* profundidade: as fotos andam em velocidades levemente diferentes na rolagem */
   const colagem = d.querySelector('.colagem');
-  const largo = matchMedia('(min-width: 900px)');
-  let pRaf = null;
-  const profundidade = () => {
-    pRaf = null;
-    if (reduce || !largo.matches) { trats.forEach((t) => { t.style.transform = ''; }); return; }
-    const base = colagem.getBoundingClientRect().top;
-    const meio = innerHeight / 2;
-    for (const t of trats) {
-      const centro = base + t.offsetTop + t.offsetHeight / 2;
-      if (centro < -innerHeight || centro > innerHeight * 2) continue;
-      t.style.transform = `translate3d(0, ${((centro - meio) * parseFloat(t.dataset.vel || 0)).toFixed(1)}px, 0)`;
-    }
-  };
-  addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(profundidade); }, { passive: true });
-  addEventListener('resize', profundidade);
-  profundidade();
+  if (colagem) {
+    const largo = matchMedia('(min-width: 900px)');
+    let pRaf = null;
+    const profundidade = () => {
+      pRaf = null;
+      if (reduce || !largo.matches) { trats.forEach((t) => { t.style.transform = ''; }); return; }
+      const base = colagem.getBoundingClientRect().top;
+      const meio = innerHeight / 2;
+      for (const t of trats) {
+        const centro = base + t.offsetTop + t.offsetHeight / 2;
+        if (centro < -innerHeight || centro > innerHeight * 2) continue;
+        t.style.transform = `translate3d(0, ${((centro - meio) * parseFloat(t.dataset.vel || 0)).toFixed(1)}px, 0)`;
+      }
+    };
+    addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(profundidade); }, { passive: true });
+    addEventListener('resize', profundidade);
+    profundidade();
+  }
 
   /* ======================================================================
      A névoa — interação de passar o dedo/ mouse para limpar a frase

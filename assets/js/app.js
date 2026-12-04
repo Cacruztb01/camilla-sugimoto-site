@@ -138,48 +138,12 @@
     }, { rootMargin: '700px 0px' }).observe(onde);
   }
 
-  /* ---------- agendar popup: formulário nome + telefone + cidade ---------- */
-  const agenda = d.getElementById('agenda');
-  const agendaForm = d.getElementById('agenda-form');
-  const agendaSucesso = d.getElementById('agenda-sucesso');
-  const formAgendar = d.getElementById('form-agendar');
-  const agendaCidade = d.getElementById('agenda-cidade');
-  if (agenda) {
-    const cidadeUrl = urlParams.get('cidade');
-    if (cidadeUrl && agendaCidade) {
-      agendaCidade.value = cidadeUrl;
-    }
-
-    const abrirAgenda = (on) => {
-      agenda.classList.toggle('aberta', on);
-      agenda.setAttribute('aria-hidden', String(!on));
-      d.querySelectorAll('[data-agendar]').forEach((b) => b.setAttribute('aria-expanded', String(on)));
-      if (on) {
-        if (agendaForm && agendaSucesso) {
-          agendaForm.hidden = false;
-          agendaSucesso.hidden = true;
-          if (formAgendar) formAgendar.reset();
-          if (cidadeUrl && agendaCidade) agendaCidade.value = cidadeUrl;
-        }
-        setTimeout(() => {
-          const firstInput = agenda.querySelector('input, select');
-          if (firstInput) firstInput.focus({ preventScroll: true });
-        }, 60);
-      }
-    };
-    d.addEventListener('click', (e) => {
-      if (e.target.closest('[data-agendar]')) {
-        e.stopPropagation();
-        abrirAgenda(!agenda.classList.contains('aberta'));
-        return;
-      }
-      if (agenda.classList.contains('aberta') && !agenda.contains(e.target)) abrirAgenda(false);
-    });
-  }
+  /* ---------- agendar popup: REMOVIDO - agora todos os botões "Agendar" são links diretos para agendar.html ---------- */
 
   /* ---------- submit do formulário → obrigado.html + webhook Sheets ---------- */
   const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMzZYW06QjQh61olnphsNyki3iQ12Oe7SIQb5kGqXIMCQEYwcE6t86jSFOfpeEeuM0/exec';
 
+  const formAgendar = d.getElementById('form-agendar');
   if (formAgendar) {
     formAgendar.addEventListener('submit', async (e) => {
       e.preventDefault();
